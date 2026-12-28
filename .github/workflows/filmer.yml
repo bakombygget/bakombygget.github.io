@@ -1,0 +1,19 @@
+name: Koppla foton till filmer
+on:
+  schedule:
+    - cron: "40 5,17 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  filmer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 filmer.py
+      - run: |
+          git diff --quiet && exit 0
+          git config user.name "Bakom bygget"
+          git config user.email "bakombygget@users.noreply.github.com"
+          git commit -am "Ny film kopplad till foto"
+          git push
