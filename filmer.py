@@ -28,4 +28,4 @@ for foto, id_ in filmer.items():
 open("index.html", "w", encoding="utf-8").write(sida)
 json.dump(filmer, open("filmer.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(filmer)
-sys.exit(1 if fel else 0)
+sys.exit(1 if fel == len(KANALER) else 0)
